@@ -127,7 +127,6 @@ Screenshots of the CampusFlow interface will be added here.
 - Enhanced authentication and authorization.
 - Improved booking and resource management workflows.
 - Better real-time notification synchronization.
-- AI-powered campus assistance and intelligent features.
 
 ## Author
 
