@@ -12,6 +12,7 @@ import Notification from "./pages/Notification";
 import { Toaster } from "react-hot-toast";
 import SocketProvider from "./context/SocketProvider";
 import NotificationProvider from "./context/NotificationProvider";
+import AuthProvider from "./context/AuthContext";
 
 function App() {
   return (
@@ -19,20 +20,22 @@ function App() {
       {/* <SocketTest /> */}
       <Toaster position="top-right" />
       <BrowserRouter>
-        <SocketProvider>
-          <NotificationProvider>
-            <Routes>
-              <Route path="/dashboard" element={<Dasboard />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-              <Route path="/resources" element={<Resources />} />
-              <Route path="/bookings" element={<Bookings />} />
-              <Route path="/issues" element={<Issues />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/notification" element={<Notification />} />
-            </Routes>
-          </NotificationProvider>
-        </SocketProvider>
+        <AuthProvider>
+          <SocketProvider>
+            <NotificationProvider>
+              <Routes>
+                <Route path="/dashboard" element={<Dasboard />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
+                <Route path="/resources" element={<Resources />} />
+                <Route path="/bookings" element={<Bookings />} />
+                <Route path="/issues" element={<Issues />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/notification" element={<Notification />} />
+              </Routes>
+            </NotificationProvider>
+          </SocketProvider>
+        </AuthProvider>
       </BrowserRouter>
     </>
   );

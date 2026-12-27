@@ -157,4 +157,47 @@ const logout = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser, getCurrUser, updateProfile, logout };
+const changePassword = async(req,res) =>{
+  try{
+
+    const userId = req.user._id;
+
+      const {currentPassword , newPassword,confirmPassword} =req.body;
+
+      if(!currentPassword || !newPassword || !confirmPassword){
+        return res.status(400).json({message:"Please fill all the required field"});
+      }
+
+      if(newPassword.length < 8 ){
+        return res.status(400).json({message:"Password must be minimum 8 characters"});
+      }
+
+      if(newPassword !== confirmPassword){
+        return res.status(400).json({message:"Password do not match"});
+      }
+
+      const user = await User.findById(userId);
+
+      if(!user){
+        return res.status(400).json({message:"User not found"});
+      }
+
+      const isPasswordCorrect = await user.comparePassword(currentPassword);
+
+      if(!isPasswordCorrect){
+        return res.status(400).json({message:"current password is not correct"});
+      }
+
+      user.password = newPassword;
+
+      await user.save();
+
+      return res.status(200).json({message:"Password successfully updated"});
+
+
+  }catch(e){
+    return res.status(500).json({message:e.message});
+  }
+}
+
+module.exports = { registerUser, loginUser, getCurrUser, updateProfile, logout,changePassword };
